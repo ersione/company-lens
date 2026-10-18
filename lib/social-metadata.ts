@@ -32,7 +32,7 @@ export const websiteStructuredData = {
 };
 
 export function socialMetadata(title: string, description: string, path: string): Metadata {
-  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: socialImageAlt };
+  const image = { url: "/og-image.png", width: 1200, height: 630, alt: socialImageAlt };
   return {
     title,
     description,

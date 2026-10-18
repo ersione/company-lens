@@ -15,7 +15,7 @@ test("Slack and Kakao receive company metadata in head without JavaScript", asyn
       expect(new URL($("head meta[property='og:url']").attr("content")!).href).toBe(`${origin}${path}`);
       expect(new URL($("head link[rel='canonical']").attr("href")!).href).toBe(`${origin}${path}`);
       expect($("head meta[name='twitter:card']").attr("content")).toBe("summary_large_image");
-      expect($("head meta[property='og:image']").attr("content")).toMatch(/^https:\/\/companylens\.ersione\.com\/opengraph-image/);
+      expect($("head meta[property='og:image']").attr("content")).toBe(`${origin}/og-image.png`);
       if (path !== "/") {
         expect($("head meta[property='og:title']").attr("content")).toContain(company.name);
         expect($("head meta[property='og:description']").attr("content")).toContain("국민연금 기반 추정치");
@@ -30,7 +30,7 @@ test("Slack and Kakao receive company metadata in head without JavaScript", asyn
 });
 
 test("preview image is a valid 1200 by 630 PNG", async ({ request, page }) => {
-  const response = await request.get("/opengraph-image");
+  const response = await request.get("/og-image.png");
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("image/png");
   const png = await response.body();
@@ -39,7 +39,7 @@ test("preview image is a valid 1200 by 630 PNG", async ({ request, page }) => {
   expect(png.readUInt32BE(20)).toBe(630);
   expect(png.length).toBeLessThan(5 * 1024 * 1024);
   await page.setViewportSize({ width: 1200, height: 630 });
-  await page.goto("/opengraph-image");
+  await page.goto("/og-image.png");
   await page.locator("img").evaluate(async (image: HTMLImageElement) => { await image.decode(); });
   await page.locator("img").screenshot({ path: "test-results/social-preview.png" });
 });

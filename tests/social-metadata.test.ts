@@ -37,7 +37,7 @@ test("home preview uses the fixed public origin and shared image", () => {
   assert.equal(metadata.openGraph?.description, metadata.description);
   assert.equal(metadata.twitter?.description, metadata.description);
   assert.equal(metadata.alternates?.canonical, "/");
-  assert.deepEqual(metadata.openGraph?.images, [{ url: "/opengraph-image", width: 1200, height: 630, alt: socialImageAlt }]);
+  assert.deepEqual(metadata.openGraph?.images, [{ url: "/og-image.png", width: 1200, height: 630, alt: socialImageAlt }]);
 });
 
 
