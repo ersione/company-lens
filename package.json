@@ -30,7 +30,7 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
-    "@ersione/design-system": "github:ersione/ersione-design-system#v0.5.1",
+    "@ersione/design-system": "github:ersione/ersione-design-system#v0.5.2",
     "@fontsource-variable/noto-sans-kr": "5.3.0",
     "@tailwindcss/postcss": "^4.1.0",
     "better-sqlite3": "^13.0.3",
