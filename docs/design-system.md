@@ -1,6 +1,6 @@
 # Ersione 디자인 시스템 적용
 
-현재 설치: `github:ersione/ersione-design-system#v0.5.1`.
+현재 설치: `github:ersione/ersione-design-system#v0.5.2`.
 
 공통 패키지: `@ersione/design-system`, 저장소: https://github.com/ersione/ersione-design-system.
 소비 버전은 package.json과 package-lock.json의 Git 커밋으로 고정합니다.
